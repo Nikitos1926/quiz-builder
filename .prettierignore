@@ -1,0 +1,7 @@
+dist
+build
+.next
+node_modules
+pnpm-lock.yaml
+backend/src/generated
+*.db
