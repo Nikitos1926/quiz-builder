@@ -11,3 +11,39 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+enum QuestionType {
+  BOOLEAN
+  INPUT
+  CHECKBOX
+}
+
+model Quiz {
+  id        String     @id @default(cuid())
+  title     String
+  createdAt DateTime   @default(now())
+  questions Question[]
+}
+
+model Question {
+  id       String       @id @default(cuid())
+  quizId   String
+  quiz     Quiz         @relation(fields: [quizId], references: [id])
+  type     QuestionType
+  text     String
+  position Int
+  option   Option[]
+
+  @@unique([quizId, position])
+}
+
+model Option {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id])
+  text       String
+  position   Int
+  isCorrect  Boolean  @default(false)
+
+  @@unique([questionId, position])
+}
