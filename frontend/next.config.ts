@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     },
   },
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: '/', destination: '/quizzes', permanent: false }];
+  },
 };
 
 export default nextConfig;
